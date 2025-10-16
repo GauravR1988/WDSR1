@@ -410,6 +410,212 @@
                 opacity: 0;
             }
         }
+        
+        .action-items-scroller {
+            background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradient-shift 3s ease infinite;
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .action-items-scroller::before {
+            content: '⚡';
+            position: absolute;
+            left: 20px;
+            font-size: 1.5em;
+            color: #00ffff;
+            animation: pulse-glow 1.5s infinite;
+            z-index: 2;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { 
+                color: #00ffff;
+                text-shadow: 0 0 10px #00ffff;
+            }
+            50% { 
+                color: #ff00ff;
+                text-shadow: 0 0 20px #ff00ff;
+            }
+        }
+        
+        .scroller-content {
+            display: flex;
+            animation: scroll-left 20s linear infinite;
+            white-space: nowrap;
+            padding-left: 80px;
+        }
+        
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .action-item {
+            color: #fff;
+            font-weight: bold;
+            margin-right: 50px;
+            font-size: 1.1em;
+        }
+        
+        .action-date {
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 10px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .thank-you-section {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+        
+        .thank-you-btn {
+            background: linear-gradient(45deg, #00ffff, #ff00ff);
+            border: none;
+            border-radius: 50px;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .thank-you-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0,255,255,0.5);
+        }
+        
+        .celebration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .celebration-overlay.active {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .thank-you-message {
+            font-size: 3em;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: bounceIn 1s ease;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .slack-message {
+            font-size: 1.5em;
+            color: #00ffff;
+            text-align: center;
+            animation: slideUp 1s ease 0.5s both;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .flying-emoji {
+            position: absolute;
+            font-size: 2em;
+            animation: fly 3s ease-out forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes fly {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) translateX(var(--random-x)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: firework 2s ease-out forwards;
+        }
+        
+        @keyframes firework {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-300px) translateX(var(--random-x));
+                opacity: 0;
+            }
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 1.5em;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: #fff;
+            color: #000;
+            transform: rotate(90deg);
+        }
     </style>
 </head>
 <body>
@@ -465,6 +671,19 @@
             </div>
         </div>
         
+        <div class="action-items-scroller">
+            <div class="scroller-content">
+                <div class="action-item">
+                    ACTION ITEM: migrate SQL Starter Queries to SQL Bank (Quip; SOP)
+                    <span class="action-date">📅 Oct 13th</span>
+                </div>
+                <div class="action-item">
+                    ACTION ITEM: evaluate and formalize assigned Analyticon sessions (Quip)
+                    <span class="action-date">📅 Oct 30th</span>
+                </div>
+            </div>
+        </div>
+        
         <div class="agenda-item">
             <div class="agenda-content">
                 <h3><span class="time-badge">10 min</span>🙏 General Updates / Thank You Relay</h3>
@@ -505,6 +724,22 @@
             </div>
         </div>
         
+        <div class="thank-you-section">
+            <button class="thank-you-btn" onclick="showCelebration()">
+                🙏 Thank You! 🙏
+            </button>
+        </div>
+        
+        <div class="celebration-overlay" id="celebrationOverlay">
+            <button class="close-btn" onclick="closeCelebration()">×</button>
+            <div class="thank-you-message">
+                🎉 THANK YOU FOR ATTENDING THE WDSR! 🎉
+            </div>
+            <div class="slack-message">
+                📝 Watch for meeting minutes in Slack channel
+            </div>
+        </div>
+        
         <div class="footer">
             <p>🔗 Meeting Link: <a href="#" class="meeting-link">teams.microsoft.com/join/weekly-ds-review</a></p>
             <p>📝 Notes: Shared in #data-science-team channel post-meeting</p>
@@ -536,6 +771,54 @@
         });
         
         createStars();
+        
+        function showCelebration() {
+            const overlay = document.getElementById('celebrationOverlay');
+            overlay.classList.add('active');
+            
+            // Create flying emojis
+            const emojis = ['🎉', '🎊', '✨', '🌟', '💫', '🎈', '🎁', '👏'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'flying-emoji';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + '%';
+                    emoji.style.top = '80%';
+                    emoji.style.setProperty('--random-x', (Math.random() - 0.5) * 400 + 'px');
+                    overlay.appendChild(emoji);
+                    
+                    setTimeout(() => {
+                        emoji.remove();
+                    }, 3000);
+                }, i * 100);
+            }
+            
+            // Create fireworks
+            const colors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#54a0ff'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = '90%';
+                    firework.style.setProperty('--random-x', (Math.random() - 0.5) * 600 + 'px');
+                    overlay.appendChild(firework);
+                    
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 2000);
+                }, i * 50);
+            }
+        }
+        
+        function closeCelebration() {
+            const overlay = document.getElementById('celebrationOverlay');
+            overlay.classList.remove('active');
+        }
     </script>
 </body>
 </html>
